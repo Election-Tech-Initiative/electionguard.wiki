@@ -32,14 +32,14 @@ At least in the United States, many complications are introduced by voting simul
 
 [The NIST Guidelines](<https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-100r2.pdf>) present an excellent discussion of the geographic interplay of different contests. The diagram from page 12 is presented below.
 
-!(<https://res.cloudinary.com/electionguard/image/upload/v1586960923/Screen_Shot_2020-04-14_at_4.39.51_PM_ycfn4s.png>)
+![](https://res.cloudinary.com/electionguard/image/upload/v1586960923/nist-election-model-uml.png)
 
 As the diagram shows, congressional,  state assembly, school district and other geographic boundaries project onto towns and municipalities in different ways. Elections manage this complexity by creating unique ballot _styles_ that present to voters only the contests that pertain to them. Different jurisdictions use terms suchs as wards, precincts, and districts to describe the areas of overlap that guide ballot style creation. We will use `precinct` but `ward` and `district` could be used instead.
 
 ### Introducing Hamilton County, OZ
 
 Hamilton County includes 4 townships: LaCroix, Arlington, Harris and Medford. LaCroix has a utility district that comprises its own precinct for special referendums, and Arlington faces a schoolboard election for the Pismo Beach and Somerset school districts.
-!(<https://res.cloudinary.com/electionguard/image/upload/v1586974388/hamilton-county-district-map_ojswrv.png)>
+![](https://res.cloudinary.com/electionguard/image/upload/v1586974388/hamilton-county-district-map_ojswrv.png)
 
 In addition,the congressional boundary between districts 5 and 7 runs neatly along the Harris and Arlington township borders but splits LaCroix township in half. As a result, LaCroix consists of 1, 2, or 3 distinct precincts depending on which contests are in effect.
 
