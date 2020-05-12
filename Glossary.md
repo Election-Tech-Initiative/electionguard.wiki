@@ -30,6 +30,12 @@ foo
 
 ### end-to-end verifiable
 
+an election is considered end-to-end verifiable if:
+
+* condition 1
+* condition 2
+* condition 3
+
 ### nonce
 
  a nonce is a thing
