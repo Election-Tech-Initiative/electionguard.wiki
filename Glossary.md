@@ -8,12 +8,30 @@ Whenever possible, we used terms and meanings consistent the [NIST Elections Gui
 
 ## Glossary
 
-[nonce](###-nonce)
+[base hash](#base-hash)
 
+[El Gamal encryption](#el-gamal-encryption)
+
+[end-to-end verifiable](#end-to-end-verifable)
+
+[nonce](#nonce)
+
+[Schnorr proof](#schnorr-proof)
 
 ***
 
+### base hash
 
- ### nonce 
+a base hash...
+
+### El Gamal encryption
+
+foo
+
+### end-to-end verifiable
+
+### nonce
 
  a nonce is a thing
+
+### Schnorr Proof
