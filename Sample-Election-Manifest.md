@@ -47,14 +47,9 @@ In addition,the congressional boundary between districts 5 and 7 runs neatly alo
 
 For the `general` election, the following sets of contests (and associated geogpraphic boundaries) obtain:
 
-1. US President and Vice President; Governor -- tests long candidate lists and names (the US President race is for the "ticket" of President and Vice President, and the Governor race presents a long list of candidates)
-2. State Assembly and School Board with Utility district funding referendum -- demonstrates the application of contests across multiple overlapping areas
-3. Mayor and Judge contests with multiple write-ins -- tests different contest configurations
-4. Multiple referendums -- tests different referendum forms and types
+1. US President and Vice President; Governor races test long candidate lists and names (the US President race is for the "ticket" of President and Vice President, and the Governor race presents a long list of candidates)
+2. US Congress Districts 5 and 7, School Board, and Utility district referendum to show ballot style splits
+3. School board eletions enable multiple selections and write-ins
+4. Sample referendums with long descriptions and display language
 
-For the `party-primary-closed` sample, the following contests obtain:
-
-1. US Senator (statewide)
-2. US House of Representatives (congressional district)
-
-For each sample there is at least one "global" contest that appears on all ballot styles, and then breakouts and overlaps along jurisdictional lines to demonstrate different ballot style configurations.
+For the `party-primary-closed` sample, a single US Senator (statewide) race is shown.
