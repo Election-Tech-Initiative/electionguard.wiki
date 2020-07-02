@@ -38,10 +38,10 @@ As the diagram shows, congressional,  state assembly, school district and other 
 
 ### Introducing Hamilton County, OZ
 
-Hamilton County includes 4 townships: LaCroix, Arlington, Harris and Medford. LaCroix has a utility district that comprises its own precinct for special referendums, and Arlington faces a schoolboard election for the Pismo Beach and Somerset school districts.
-![](https://res.cloudinary.com/electionguard/image/upload/v1586974388/hamilton-county-district-map_ojswrv.png)
+Hamilton County includes 4 townships: LaCroix, Arlington, Harris and Medford; LaCroix has a utility district that comprises its own precinct for special referendums, and Arlington faces a schoolboard election for the Pismo Beach and Somerset school districts.
+![Hamilton County Electoral Map](https://res.cloudinary.com/electionguard/image/upload/v1593617785/hamilton-county-district-map_xxki0z.png)
 
-In addition,the congressional boundary between districts 5 and 7 runs neatly along the Harris and Arlington township borders but splits LaCroix township in half. As a result, LaCroix consists of 1, 2, or 3 distinct precincts depending on which contests are in effect.
+Tthe congressional boundary between districts 5 and 7 splits the LaCroix and Arlington townships. As a result, LaCroix consists of 1, 2, or 3 distinct precincts depending on which contests are in effect.
 
 ### Ballot style templates
 
