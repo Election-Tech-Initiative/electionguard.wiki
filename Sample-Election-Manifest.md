@@ -45,27 +45,80 @@ In most cases, a resident of a specific _precinct_ or location will expect to se
 
 ## Introducing Hamilton County, OZ
 
-To help disambiguate, let's look at an example.
+To help disambiguate, let's explore an example.
 
 ### Geographic Jurisdictions
 
-Hamilton County includes 3 townships: LaCroix, Arlington, Harris.  The town of LaCroix also has a utility district that comprises its own precinct for special referendums. Arlington has two distinct school districts.  The county is also split into two congressional districts, district 5 and district 7.
+Hamilton County includes 3 townships: LaCroix, Arlington, Harris.  The town of LaCroix also has a utility district that comprises its own precinct for special referendums. Arlington has two distinct school districts.  The county is also split into two congressional districts, district 5 and district 7.  Harris township is entirely within Congressional District 5, but both LaCroix and Arlington are split between congressional districts 5 and 7.
 
 ![Hamilton County Electoral Map](https://res.cloudinary.com/electionguard/image/upload/v1593617785/hamilton-county-district-map_xxki0z.png)
 
-The congressional boundary between districts 5 and 7 splits the LaCroix and Arlington townships. As a result, LaCroix consists of 1, 2, or 3 distinct precincts depending on which contests are in effect.
+#### Building the Geographic Jurisdiction Mapping (Geopolitical Units)
+
+The Election Manifest includes an array of objects called `geopoliticalUnits` (a.k.a. _gpUnit_).  Each _Geopolitical Unit_ must include the following fields:
+- **objectId** - a unique identifier for the gpUnit.  This value is used to map a contest to a specific jurisdiction
+- **name** - the friendly name of the gp Unit
+- **type** - they _type_ of jurisdiction (one of the [Reporting Unit Types](https://developers.google.com/elections-data/reference/reporting-unit-type))
+- **contact information** - the contact info for the geopolitical unit
+
+Geopolitical units are polygons on a map represented by legal jurisdictions.  In our example Election Manifest for hamilton County, there is one geopolitical unit for each jurisdictional boundary in the image above:
+- Hamilton County
+- Congressional District 5
+- congressional District 7
+- LaCroix Township
+- Exeter Utility District (within LaCroix Township)
+- Harris Township
+- Arlington Township
+- Pismo Beach School District (within Arlington Township)
+- Somerset School District (within Arlington Township)
+
+When defining the geopolitical units for an election, there are two choices:
+1. define the minimum set of geopolitical units necessary to conduct the election
+2. define all of the possible geopolitical units for an election.
+
+Our example chooses to define all of the possible geopolitical units for the election, even though there are no contests pertinent to certain geopolitical units (e.g. there is no contest that is specific to Harris Township, see below).  It is generally preferable to define all of the possible geopolitical units so that if contests are added or removed during the setup phase, you do not also have to remember to update the list of geopolitical units.
 
 ### The General Election Contests
 
-A **general election** will occur in Hamilton County.  The county is voting along with the rest of the province, and the county is responsible for tabulating its own election results.
+A **general election** will occur in Hamilton County.  The county is voting along with the rest of the province, and the county is responsible for tabulating its own election results.  This means that the _Election Scope_ is defined at the county level.
 
 For the `general` election, the following sets of contests (and associated geographic boundaries) obtain:
 
 1. **The National Contests** - President and Vice President.  This contest demonstrates a "vote for the ticket" and allows write-ins
 2. **Province Contests** - Governor - this contest demonstrates a long list of candidate names
 3. **Congressional Contests** - Congress Districts 5 and 7 - these contests demonstrate how to split a district using multiple ballot styles
+4. **Township Contests** - Retain Chief Justice - This contest demonstrates a contest that applies to a specific town whose boundaries are split across multiple ballot styles
 4. **School District Contests** - School Board - these contests demonstrate contests with multiple selections (_n-of-m_) and allow write-ins
 School Board, and Utility district referendum to show ballot style splits
-5. **Utility District Contest** - Utility District - This contest demonstrates a referendum-style contest with long descriptions and display language
+5. **Utility District Contest** - Utility District - This contest demonstrates a referendum-style contest with long descriptions and display language translation into Spanish
 
-For the `party-primary-closed` sample, a single US Senator (statewide) race is shown.
+Each contest must be associated with exactly **ONE** `electoralDistrictId`.  The `electoralDistrictId` field on the contest is populated with the `objectId` of the associated _Geopolitical Unit_ (e.g. the Contest `congress-district-7-contest` has the `electoralDistrictId` `congress-district-7`
+
+Each contest must also define a `sequenceOrder`.  the _sequence order_ is an indexing mechanism used internally.  _It is not the sequence that the contests are displayed to the user_.  The order in which contests are displayed to the user is up to the implementing application.
+
+### The General Election Ballot Styles
+
+A ballot style is the set of contests that a specific voter should see on their ballot for a given location.  The ballot style is associated to the set of geopolitical units relevant to a specific point on a map.  Since each contest is also associated with a geopolitical unit, a mapping is created between a point on a map and the contests that are relevant to that point.
+
+For instance, for a voter that lives in the _Exeter Utility District_ they should see contests that are relevant to Congressional District 7, LaCroix Township and the Exeter Utility District.  If Geopolitical Units are overlapping polygons, the ballot styles are the list of polygons relevant to a specific point.
+
+Similar to Geopolitical Units, _Ballot styles_ can be defined in different ways:
+1. define the minimum set of ballot styles necessary to conduct the election
+2. define all of the possible ballot styles for an election.
+
+Again, in our example we choose to define all of the possible ballot styles for a jurisdiction (option 2):
+- Congressional District 7 Outside Any Township
+- Congressional District 7 LaCroix Township
+- Congressional District 7 LaCroix Township Exeter Utility District
+- Congressional District 7 Arlington Township
+- Congressional District 7 Arlington Township Pismo Beach School district
+- Congressional District 7 Arlington Township Somerset School district
+- Congressional District 5 Outside Any Township
+- Congressional District 5 LaCroix Township
+- Congressional District 5 Harris Township
+- Congressional District 5 Arlington Township Pismo Beach School district
+- Congressional District 5 Arlington Township Somerset School district
+
+By defining all of the possible ballot styles and all of the possible geopolitical units, we ensure that if a contest is added or removed, we only have to make sure the contest is correct.  We do not have to modify the list of geopolitical units or ballot styles.
+
+
