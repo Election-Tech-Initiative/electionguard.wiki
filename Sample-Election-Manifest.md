@@ -72,11 +72,7 @@ Geopolitical units are polygons on a map represented by legal jurisdictions.  In
 - Pismo Beach School District (within Arlington Township)
 - Somerset School District (within Arlington Township)
 
-When defining the geopolitical units for an election, there are two choices:
-1. define the minimum set of geopolitical units necessary to conduct the election
-2. define all of the possible geopolitical units for an election.
-
-Our example chooses to define all of the possible geopolitical units for the election, even though there are no contests pertinent to certain geopolitical units (e.g. there is no contest that is specific to Harris Township, see below).  It is generally preferable to define all of the possible geopolitical units so that if contests are added or removed during the setup phase, you do not also have to remember to update the list of geopolitical units.
+When defining the geopolitical units for an election, we define all of the possible geopolitical units for an election; even if there are no contests for a specific jurisdiction.  This way, if contests are added or removed during the setup phase, you do not also have to remember to update the list of geopolitical units.  Alternatively, you can define only the GP Units for which there are contests.
 
 ### The General Election Contests
 
@@ -100,13 +96,11 @@ Each contest must also define a `sequenceOrder`.  the _sequence order_ is an ind
 
 A ballot style is the set of contests that a specific voter should see on their ballot for a given location.  The ballot style is associated to the set of geopolitical units relevant to a specific point on a map.  Since each contest is also associated with a geopolitical unit, a mapping is created between a point on a map and the contests that are relevant to that point.
 
-For instance, for a voter that lives in the _Exeter Utility District_ they should see contests that are relevant to Congressional District 7, LaCroix Township and the Exeter Utility District.  If Geopolitical Units are overlapping polygons, the ballot styles are the list of polygons relevant to a specific point.
+For instance, a voter that lives in the _Exeter Utility District_ should see contests that are relevant to Congressional District 7, LaCroix Township and the Exeter Utility District.  
 
-Similar to Geopolitical Units, _Ballot styles_ can be defined in different ways:
-1. define the minimum set of ballot styles necessary to conduct the election
-2. define all of the possible ballot styles for an election.
+| Geopolitical Units are overlapping polygons, and ballot styles are the list of polygons relevant to a specific point on the map.
 
-Again, in our example we choose to define all of the possible ballot styles for a jurisdiction (option 2):
+Similar to Geopolitical Units, we define all of the possible ballot styles for an election in our example, even if there are no contests specific to a ballot style.  This is subjective and the behavior may be different for the integrating system:
 - Congressional District 7 Outside Any Township
 - Congressional District 7 LaCroix Township
 - Congressional District 7 LaCroix Township Exeter Utility District
@@ -120,5 +114,45 @@ Again, in our example we choose to define all of the possible ballot styles for 
 - Congressional District 5 Arlington Township Somerset School district
 
 By defining all of the possible ballot styles and all of the possible geopolitical units, we ensure that if a contest is added or removed, we only have to make sure the contest is correct.  We do not have to modify the list of geopolitical units or ballot styles.
+
+## Data Flexibility
+
+The relationship between a ballot style and the contests that are displayed on it are subjective to the implementing application.  This example is just one way to define this relationship that is purposefully verbose.  For instance, in our example we define a geopolitical unit as a set of overlapping polygons, and a ballot style as the intersection of those polygons at a specific point.  This is a top-down approach.  Alternatively, we could have defined a geopolitical unit as the intersection area of those polygons and mapped one ballot style to each geopolitical unit 1 to 1.
+
+for instance, instead of defining a single GP Unit each for:
+- Congressional District 5, 
+- Congressional District 7, 
+- LaCroix Township,
+- Exeter Utility district, etc; 
+
+we could have instead defined the GP Units as:
+- Congressional District 5 No Township
+- Congressional District 7 No Township
+- Congressional District 5 inside LaCroix
+- Congressional District 5 Inside LaCroix and Exeter, etc.
+
+Then, instead of each Ballot Style having multiple GP Units, each ballot style would have applied to exactly one GP Unit.
+
+### Data Validation
+
+When the election Manifest is loaded into ElectionGuard, its validity is checked semantically against the data format required to conduct an ElectionGuard Election. Specifically, we check that:
+- Each Geopolitical Unit has a unique objectId
+- Each Ballot Style maps to at least one valid Geopolitical Unit
+- Each Party has a unique objectId
+- Each Candidate either does not have a party, or is associated with a valid party
+- Each Contest has a unique Sequence Order
+- Each contest is associated with exactly one valid geopolitical unit
+- Each contest has a valid number of selections for the number of seats in the contest
+- Each selection on each contest is associated with a valid Candidate
+
+as long as the election manifest format matches the validation criteria, the election can proceed as an ElectionGuard election.
+
+## Frequently Asked Questions
+
+Q: What if my ballot styles are not associated with geopolitical units?
+A: There are a few ways to handle this.  In most cases, you can simply map the ballot style 1 to 1 to the geopolitical unit.  for instance, if `ballot-style-1` includes `contest-1` then you may create `geopolitical-unit-1` and associate both the ballot style and the contest to that geopolitical unit.
+
+This documentation is under review and subject to change.  Please do not hesitate to open a github issue if you have questions, or find errors or omissions.
+
 
 
