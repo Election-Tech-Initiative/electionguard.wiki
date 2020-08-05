@@ -28,9 +28,9 @@ For a ballot scanner,the cast vote record is generated after the scanner has int
 
 Once the ballot has been encrypted, the encrypting device needs to handle the verification code returned by the ballot encryption process and present it to the voter, ideally by printing it at the moment of creation in a format easy for the voter to take with them.  When the election results are published (see "Publishing election results" below), these tracking codes are published alongside, enabling them to see that their ballots were included in the election tally (or, in the case of Challenge Ballots, that they were NOT included in the tally (see "Challenging a Ballot" below))
 
-![Sample ElectionGuard verification code output by tracking site](https://res.cloudinary.com/electionguard/image/upload/v1596647319/verification-code_k82e8f.jpg)
+[![Sample ElectionGuard verification code output by tracking site](https://res.cloudinary.com/electionguard/image/upload/v1596647319/verification-code_k82e8f.jpg)](https://demo.electionguard.vote/track/cook%207HMCG%20notion%209329D%20bandwidth%2099DCF%20mist%207M792%20panpipe%20BF7C9%20corsage%204CMGC%20privilege%2044J47%20daybed%20GBH74)
 
-The verification code format is a mix of human-readable words and alphanumeric codes. The first word is always human-readable to facilitate a search-like discovery experience (to try, go to [our demo tracking site](https://demo.electionguard.com) and begin typing 'coo' to surface the tracking code above).
+The verification code format is a mix of human-readable words and alphanumeric codes. The first word is always human-readable to facilitate a search-like discovery experience (to try, go to [our demo tracking site](https://demo.electionguard.com) and begin typing 'coo' to surface the tracking code above, or simply click the image to be taken directly).
 
 ## Challenging a ballot
 
@@ -42,6 +42,10 @@ In addition, when a ballot is challenged, the system must be able to peform a de
 
 The rationale for challenging a ballot is two-fold. First, it increases the inherent security of the system, since the system has to assume that any ballot encrypted might have to be revealed, exposing any manipulation that may have occurred after submission; the system can't assume its actions will remain hidden.
 
-Second, challenge votes increase voter confidence that the system correctly records their preferences. When a challenges a ballot and it is revealed to have recorded their preferences correctly, integrity is bolstered.
+Second, challenge votes increase voter confidence that the system correctly records their preferences. When a challenges a ballot and it is revealed to have recorded their preferences correctly, integrity is bolstered. While the voter can't see the specific ballot that was cast to preserve ballot secrecy, they can have confidence that it was correctly recorded.
 
 ## Publishing Verifiable results
+
+When the election is complete and the results tallied, e2e-v elections publish the results so they can be verified independently.
+
+E2E-V election verifiers are written by third parties according to their interpretation of the ElectionGuard Specification and corresponding Verifier Specification

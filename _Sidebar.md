@@ -3,9 +3,7 @@
 ## [Informal](Informal%20Specification)
 
 * [About](Informal%20Specification)
-* Examples
-    * [Election](Election)
-    * [Encryption Server API](Encryption%20Server%20API)
+* [Encryption Server API](Encryption%20Server%20API)
 
 ## [Formal](Formal%20Specification)
 
