@@ -16,16 +16,8 @@ someone else how they have voted.
 
 ## Introduction
 
-For an introduction to one possible application of our SDK, please refer to
-[the high-level narrative description](Election).
-
-The high-level description is one of many potential applications of
-ElectionGuard. Some of the specifics could be replaced with
-other systems that serve the same purpose. For instance, the ballot
-marking device could be replaced with an optical-scanner
-produces verifiable encrypted records, or a polling place could be set
-up with the functionality of the controller combined with the ballot
-box or the vote recording devices.
+For an overview of the core components of an end-to-end verifable election, please refer to
+[Building an End-to-end Verifiable Election with ElectionGuard](Building-an-End-to-end-Verifiable-Election-with-Electionguard).
 
 ## Cryptographers
 
