@@ -16,8 +16,6 @@ A voter verification code is a [cryptographic nonce](https://en.wikipedia.org/wi
 
 Submitting a ballot can mean virtually pressing a "Submit" button on a touchscreen voting device, inserting a paper ballot into a digital scanner, or some other event that causes a [cast vote record](https://github.com/usnistgov/CastVoteRecords) to be generated in the voting system.
 
-### User Experience
-
 From a user experience standpoint, the ballot encryption occurs at a point after the voter has filled out all contests they plan to, and has had a chance to review all their choices in a summary screen (or the completed paper ballot).  In the ballot marking device use case, the ballot would be encrypted after the user presses submit.
 
 ![Schematic of Ballot Marking Device using ElectionGuard](https://res.cloudinary.com/electionguard/image/upload/v1596565406/eg-bmd-integration-2_qnar1h.png)
@@ -28,11 +26,11 @@ For a ballot scanner,the cast vote record is generated after the scanner has int
 
 > *Please note that while the diagrams above show devices such as 'encrypted ballot server', __ElectionGuard is intended to be run in an offline environment__; as such, if an API or server is used to listen for or communictate encryption requests, they are expected to be run locally in a secure environment.*
 
-Once the ballot has been encrypted, the encrypting device needs to handle the verification code returned by the ballot encryption process and present it to the voter, ideally by printing it at the moment of creation in a format easy for the voter to take with them.
-
-The verification code format is a mix of human-readable words and alphanumeric codes. The first word is always human-readable to facilitate a search-like discovery experience (to try, go to [our demo tracking site](https://demo.electionguard.com) and begin typing 'coo' to surface the tracking code below)
+Once the ballot has been encrypted, the encrypting device needs to handle the verification code returned by the ballot encryption process and present it to the voter, ideally by printing it at the moment of creation in a format easy for the voter to take with them.  When the election results are published (see "Publishing election results" below), these tracking codes are published alongside, enabling them to see that their ballots were included in the election tally (or, in the case of Challenge Ballots, that they were NOT included in the tally (see "Challenging a Ballot" below))
 
 ![Sample ElectionGuard verification code output by tracking site](https://res.cloudinary.com/electionguard/image/upload/v1596647319/verification-code_k82e8f.jpg)
+
+The verification code format is a mix of human-readable words and alphanumeric codes. The first word is always human-readable to facilitate a search-like discovery experience (to try, go to [our demo tracking site](https://demo.electionguard.com) and begin typing 'coo' to surface the tracking code above).
 
 ## Challenging a ballot
 
