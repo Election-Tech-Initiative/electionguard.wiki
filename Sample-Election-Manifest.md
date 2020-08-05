@@ -32,10 +32,10 @@ In the following examples, we will work through the process of defining differen
 
 ### Geographic and Ballot Style Breakdown
 
-Each election can be thought of as a list of contests that are relevant to a certain group of people in a specific place. 
+Each election can be thought of as a list of contests that are relevant to a certain group of people in a specific place.
  In order to determine who is supposed to vote on which contests, we first need to define the geographic jurisdictions where the election is taking place.  [The NIST Guidelines](<https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-100r2.pdf>) present an excellent discussion of the geographic interplay of different contests. The diagram from page 12 is presented below.
 
-![](https://res.cloudinary.com/electionguard/image/upload/v1586960923/nist-election-model-uml.png)
+![ElectionGuard UML Model](https://res.cloudinary.com/electionguard/image/upload/v1586960923/nist-election-model-uml.png)
 
 As the diagram shows, congressional,  state assembly, school district and other geographic boundaries project onto towns and municipalities in different ways. Elections manage this complexity by creating unique ballot _styles_ that present to voters only the contests that pertain to them. Different jurisdictions use terms such as wards, precincts, and districts to describe the areas of overlap that guide ballot style creation. We will use `precinct` but `ward` and `district` could be used instead.
 
@@ -56,12 +56,14 @@ Hamilton County includes 3 townships: LaCroix, Arlington, Harris.  The town of L
 #### Building the Geographic Jurisdiction Mapping (Geopolitical Units)
 
 The Election Manifest includes an array of objects called `geopoliticalUnits` (a.k.a. _gpUnit_).  Each _Geopolitical Unit_ must include the following fields:
+
 - **objectId** - a unique identifier for the gpUnit.  This value is used to map a contest to a specific jurisdiction
 - **name** - the friendly name of the gp Unit
 - **type** - they _type_ of jurisdiction (one of the [Reporting Unit Types](https://developers.google.com/elections-data/reference/reporting-unit-type))
 - **contact information** - the contact info for the geopolitical unit
 
 Geopolitical units are polygons on a map represented by legal jurisdictions.  In our example Election Manifest for hamilton County, there is one geopolitical unit for each jurisdictional boundary in the image above:
+
 - Hamilton County
 - Congressional District 5
 - congressional District 7
@@ -84,9 +86,9 @@ For the `general` election, the following sets of contests (and associated geogr
 2. **Province Contests** - Governor - this contest demonstrates a long list of candidate names
 3. **Congressional Contests** - Congress Districts 5 and 7 - these contests demonstrate how to split a district using multiple ballot styles
 4. **Township Contests** - Retain Chief Justice - This contest demonstrates a contest that applies to a specific town whose boundaries are split across multiple ballot styles
-4. **School District Contests** - School Board - these contests demonstrate contests with multiple selections (_n-of-m_) and allow write-ins
+5. **School District Contests** - School Board - these contests demonstrate contests with multiple selections (_n-of-m_) and allow write-ins
 School Board, and Utility district referendum to show ballot style splits
-5. **Utility District Contest** - Utility District - This contest demonstrates a referendum-style contest with long descriptions and display language translation into Spanish
+6. **Utility District Contest** - Utility District - This contest demonstrates a referendum-style contest with long descriptions and display language translation into Spanish
 
 Each contest must be associated with exactly **ONE** `electoralDistrictId`.  The `electoralDistrictId` field on the contest is populated with the `objectId` of the associated _Geopolitical Unit_ (e.g. the Contest `congress-district-7-contest` has the `electoralDistrictId` `congress-district-7`
 
@@ -101,6 +103,7 @@ For instance, a voter that lives in the _Exeter Utility District_ should see con
 | Geopolitical Units are overlapping polygons, and ballot styles are the list of polygons relevant to a specific point on the map.
 
 Similar to Geopolitical Units, we define all of the possible ballot styles for an election in our example, even if there are no contests specific to a ballot style.  This is subjective and the behavior may be different for the integrating system:
+
 - Congressional District 7 Outside Any Township
 - Congressional District 7 LaCroix Township
 - Congressional District 7 LaCroix Township Exeter Utility District
@@ -120,12 +123,14 @@ By defining all of the possible ballot styles and all of the possible geopolitic
 The relationship between a ballot style and the contests that are displayed on it are subjective to the implementing application.  This example is just one way to define this relationship that is purposefully verbose.  For instance, in our example we define a geopolitical unit as a set of overlapping polygons, and a ballot style as the intersection of those polygons at a specific point.  This is a top-down approach.  Alternatively, we could have defined a geopolitical unit as the intersection area of those polygons and mapped one ballot style to each geopolitical unit 1 to 1.
 
 for instance, instead of defining a single GP Unit each for:
-- Congressional District 5, 
-- Congressional District 7, 
+
+- Congressional District 5,
+- Congressional District 7,
 - LaCroix Township,
-- Exeter Utility district, etc; 
+- Exeter Utility district, etc;
 
 we could have instead defined the GP Units as:
+
 - Congressional District 5 No Township
 - Congressional District 7 No Township
 - Congressional District 5 inside LaCroix
@@ -136,6 +141,7 @@ Then, instead of each Ballot Style having multiple GP Units, each ballot style w
 ### Data Validation
 
 When the election Manifest is loaded into ElectionGuard, its validity is checked semantically against the data format required to conduct an ElectionGuard Election. Specifically, we check that:
+
 - Each Geopolitical Unit has a unique objectId
 - Each Ballot Style maps to at least one valid Geopolitical Unit
 - Each Party has a unique objectId
@@ -153,6 +159,3 @@ Q: What if my ballot styles are not associated with geopolitical units?
 A: There are a few ways to handle this.  In most cases, you can simply map the ballot style 1 to 1 to the geopolitical unit.  for instance, if `ballot-style-1` includes `contest-1` then you may create `geopolitical-unit-1` and associate both the ballot style and the contest to that geopolitical unit.
 
 This documentation is under review and subject to change.  Please do not hesitate to open a github issue if you have questions, or find errors or omissions.
-
-
-
