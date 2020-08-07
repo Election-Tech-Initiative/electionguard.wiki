@@ -48,8 +48,19 @@ Second, challenge votes increase voter confidence that the system correctly reco
 
 When the election is complete and the results tallied, e2e-v elections publish the results so they can be verified independently.
 
-E2E-V election verifiers are written by third parties according to their interpretation of the [ElectionGuard Specification](https://raw.githubusercontent.com/wiki/microsoft/electionguard/Informal/ElectionGuardSpecificationV0.85.pdf). Any data published by an election should enable each and every cast encrypted ballot to be interrogated and tallied independently. Interrogation means parsing of the encrypted artifacts and reviewing the applicable zero knowlegde proofs to ensure the ballot information is properly recorded, well-formed, and yields identical results to the official published tally.
+E2E-V election verifiers are written by third parties according to their interpretation of the [ElectionGuard Specification](https://raw.githubusercontent.com/wiki/microsoft/electionguard/Informal/ElectionGuardSpecificationV0.85.pdf). Any data published by an election should enable each and every cast encrypted ballot to be interrogated and tallied independently. From the spec:
 
-In addtion, any publishing exercise needs to also enable individual voters to query for the existence of ballots that match their verification code.
+> An ElectionGuard ballot is comprised entirely of encryptions of one (indicating selection made) and zero (indicating selection not made). Two things must be proven about the encryption of each vote:
+>
+1. The encryption associated with each option is either an encryption of zero or an encryption of one.
+2. The sum of all encrypted values in a contest is equal to the selection limit for that contest (usually one).
 
-Verificaton code results of cast ballots will indicate that the ballot was included in the final tally, and any associated metadata about the device that recorded the ballot (time, location, election, etc.; see example above).
+ElGamal encryption enables efficient zero-knowledge proofs of these requirements, and the Fiat-Shamir heuristic can be used to make these proofs non-interactive.  Chaum-Pedersen proofs are used to demonstrate that an encryption is that of a specified value, and these are combined with the Cramer-Damgård-Schoenmakers technique to show that an encryption is that of one of a specified set of values –particularly that a value is an encryption of either zero or one.  The set of encryptions of selections in a contest are homomorphically combined, and the result is shown to be an encryption of that contest’s selection limit, again using a Chaum-Pedersen proof
+
+### Showing Verification Code Results to Voters
+
+In addtion to satisfying the data requirements for proper verification, any publishing exercise needs to also enable individual voters to query for the existence of ballots that match their verification code.
+
+Verification code results of cast ballots will indicate that the ballot was included in the final tally, and any associated metadata about the device that recorded the ballot (time, location, election, etc.; see example above).
+
+Challenged ballots are also queryable. Results for verification codes of challenged ballots should indicate that the ballot was NOT included in the election tally. The ballot itself needs to be decrypted and results captured  need to be published and accessible as well.
