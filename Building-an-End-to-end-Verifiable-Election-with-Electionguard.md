@@ -1,6 +1,6 @@
 # Building an End-to-end Verifiable Election Using ElectionGuard
 
-ElectionGuard is a software development kit (SDK) election vendors can use to implement end-to-end verifiable elections (E2E-V).  Because it is designed to be integrated into both existing and new systems, it needs to be flexible. However, for end-to-end verifiability to be achieved, the following 3 core capabilities must be delivered:
+ElectionGuard is a software development kit (SDK) election system vendors can use to implement end-to-end verifiable elections (E2E-V).  Because it is designed to be integrated into both existing and new systems, it needs to be flexible. However, for end-to-end verifiability to be achieved, the following 3 core capabilities must be delivered:
 
 * The voter is given a ```verification code``` they can use to verify their ballot was included in the final tally
 * The voter has the means to ```challenge a ballot```
@@ -48,4 +48,8 @@ Second, challenge votes increase voter confidence that the system correctly reco
 
 When the election is complete and the results tallied, e2e-v elections publish the results so they can be verified independently.
 
-E2E-V election verifiers are written by third parties according to their interpretation of the ElectionGuard Specification and corresponding Verifier Specification
+E2E-V election verifiers are written by third parties according to their interpretation of the [ElectionGuard Specification](https://raw.githubusercontent.com/wiki/microsoft/electionguard/Informal/ElectionGuardSpecificationV0.85.pdf). Any data published by an election should enable each and every cast encrypted ballot to be interrogated and tallied independently. Interrogation means parsing of the encrypted artifacts and reviewing the applicable zero knowlegde proofs to ensure the ballot information is properly recorded, well-formed, and yields identical results to the official published tally.
+
+In addtion, any publishing exercise needs to also enable individual voters to query for the existence of ballots that match their verification code.
+
+Verificaton code results of cast ballots will indicate that the ballot was included in the final tally, and any associated metadata about the device that recorded the ballot (time, location, election, etc.; see example above).
