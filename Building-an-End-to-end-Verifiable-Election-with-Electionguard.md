@@ -55,11 +55,11 @@ E2E-V election verifiers are written by third parties according to their interpr
 1. The encryption associated with each option is either an encryption of zero or an encryption of one.
 2. The sum of all encrypted values in a contest is equal to the selection limit for that contest (usually one).
 
-ElGamal encryption enables efficient zero-knowledge proofs of these requirements, and the Fiat-Shamir heuristic can be used to make these proofs non-interactive.  Chaum-Pedersen proofs are used to demonstrate that an encryption is that of a specified value, and these are combined with the Cramer-Damgård-Schoenmakers technique to show that an encryption is that of one of a specified set of values –particularly that a value is an encryption of either zero or one.  The set of encryptions of selections in a contest are homomorphically combined, and the result is shown to be an encryption of that contest’s selection limit, again using a Chaum-Pedersen proof
+> [ElGamal encryption](https://en.wikipedia.org/wiki/ElGamal_encryption) enables efficient zero-knowledge proofs of these requirements, and the [Fiat-Shamir heuristic](https://en.wikipedia.org/wiki/Fiat%E2%80%93Shamir_heuristic) can be used to make these proofs non-interactive.  Chaum-Pedersen proofs are used to demonstrate that an encryption is that of a specified value, and these are combined with the [Cramer-Damgård-Schoenmakers technique](https://www.win.tue.nl/~berry/papers/crypto94.pdf) to show that an encryption is that of one of a specified set of values –particularly that a value is an encryption of either zero or one.  The set of encryptions of selections in a contest are homomorphically combined, and the result is shown to be an encryption of that contest’s selection limit, again using a Chaum-Pedersen proof
 
 ### Showing Verification Code Results to Voters
 
-In addtion to satisfying the data requirements for proper verification, any publishing exercise needs to also enable individual voters to query for the existence of ballots that match their verification code.
+In addtion to satisfying the data requirements for proper verification, any publishing exercise needs to also enable individual voters to query for the ballot that matches their verification code.
 
 Verification code results of cast ballots will indicate that the ballot was included in the final tally, and any associated metadata about the device that recorded the ballot (time, location, election, etc.; see example above).
 
