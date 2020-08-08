@@ -36,7 +36,7 @@ The verification code format is a mix of human-readable words and alphanumeric c
 
 Encrypting a ballot and generating a tracking code is the first step in an e2e-v process for the voter. For e2e-v compliance, the voter has to be offerred the ability to ```challenge``` or "spoil" the ballot.
 
-When a ballot is challenged, it is no longer eligible to be included in the final tally. If the voter wants to register a vote after a challenge, they will need to begin the process again from the beginning with a new ballot.
+When a ballot is challenged, it is no longer eligible to be included in the final tally. If the voter wants to register a vote after a challenge, they will need to begin the process again with a new ballot.
 
 In addition, when a ballot is challenged, the system must be able to peform a decryption of the challenged ballot and reveal its contents to the voter.
 
